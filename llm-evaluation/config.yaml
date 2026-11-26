@@ -1,0 +1,47 @@
+# UQMIA LLM evaluation: every setting used to produce the published results.
+
+tutorial_repo: https://github.com/benyamin-gheiji/Uncertainty-Quantification-Medical-Imaging-Analysis
+
+retrieval:
+  embed_model: BAAI/bge-large-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  chunk_tokens: 400        # target chunk size (embedding-model tokens)
+  chunk_overlap_units: 1   # structural units (heading sections / sentences) shared by consecutive chunks
+  top_k: 5
+  query: stem_plus_options # item stem concatenated with all four options
+
+items:
+  shuffle_seed: 1234       # one fixed option order per item, identical across models and conditions
+
+inference:
+  quantization: bitsandbytes-nf4   # 4-bit NormalFloat, double quantization
+  compute_dtype: auto              # bfloat16 on compute capability >= 8, else float16
+  decoding: none                   # single forward pass; no sampling, so temperature does not apply
+  answer_readout: >-
+    logits at the first generated position for the tokens "A".."D" (max over the
+    with/without-leading-space variants), softmax over the four (temperature 1)
+
+conditions: [no_context, tutorial]
+
+# The 20 models reported in the paper. hf_id is the Hugging Face repository.
+models:
+  - {hf_id: Qwen/Qwen2.5-0.5B-Instruct,          name: Qwen2.5-0.5B,    family: Qwen2.5,     params_b: 0.5}
+  - {hf_id: Qwen/Qwen2.5-1.5B-Instruct,          name: Qwen2.5-1.5B,    family: Qwen2.5,     params_b: 1.5}
+  - {hf_id: Qwen/Qwen2.5-3B-Instruct,            name: Qwen2.5-3B,      family: Qwen2.5,     params_b: 3.0}
+  - {hf_id: Qwen/Qwen2.5-7B-Instruct,            name: Qwen2.5-7B,      family: Qwen2.5,     params_b: 7.0}
+  - {hf_id: Qwen/Qwen2.5-14B-Instruct,           name: Qwen2.5-14B,     family: Qwen2.5,     params_b: 14.0}
+  - {hf_id: tiiuae/Falcon3-1B-Instruct,          name: Falcon3-1B,      family: Falcon3,     params_b: 1.0}
+  - {hf_id: tiiuae/Falcon3-3B-Instruct,          name: Falcon3-3B,      family: Falcon3,     params_b: 3.0}
+  - {hf_id: tiiuae/Falcon3-7B-Instruct,          name: Falcon3-7B,      family: Falcon3,     params_b: 7.0}
+  - {hf_id: tiiuae/Falcon3-10B-Instruct,         name: Falcon3-10B,     family: Falcon3,     params_b: 10.0}
+  - {hf_id: microsoft/Phi-3-mini-4k-instruct,    name: Phi-3-mini,      family: Phi,         params_b: 3.8}
+  - {hf_id: microsoft/Phi-3.5-mini-instruct,     name: Phi-3.5-mini,    family: Phi,         params_b: 3.8}
+  - {hf_id: microsoft/Phi-4-mini-instruct,       name: Phi-4-mini,      family: Phi,         params_b: 3.8}
+  - {hf_id: microsoft/Phi-3-medium-4k-instruct,  name: Phi-3-medium,    family: Phi,         params_b: 14.0}
+  - {hf_id: mistralai/Mistral-7B-Instruct-v0.3,  name: Mistral-7B-v0.3, family: Mistral,     params_b: 7.0}
+  - {hf_id: mistralai/Ministral-8B-Instruct-2410, name: Ministral-8B,   family: Mistral,     params_b: 8.0}
+  - {hf_id: mistralai/Mistral-Nemo-Instruct-2407, name: Mistral-Nemo,   family: Mistral,     params_b: 12.0}
+  - {hf_id: ibm-granite/granite-3.1-2b-instruct, name: Granite-3.1-2B,  family: Granite 3.1, params_b: 2.0}
+  - {hf_id: ibm-granite/granite-3.1-8b-instruct, name: Granite-3.1-8B,  family: Granite 3.1, params_b: 8.0}
+  - {hf_id: google/gemma-3-1b-it,                name: gemma-3-1b,      family: Gemma 3,     params_b: 1.0}
+  - {hf_id: google/gemma-3-4b-it,                name: gemma-3-4b,      family: Gemma 3,     params_b: 4.0}

@@ -1,0 +1,1202 @@
+[
+ {
+  "qid": "R01",
+  "category": "recall",
+  "stem": "In probabilistic terms, what does training a network with dropout and L2 regularisation correspond to under the Monte Carlo dropout interpretation?",
+  "options": [
+   "Approximate variational inference in a deep Gaussian process, with the training objective minimising a divergence to the posterior",
+   "Exact Bayesian inference over the network weights, because the Bernoulli masks enumerate the full posterior over the sub-architectures",
+   "A frequentist bootstrap over training subsets, because each sampled mask corresponds to resampling the observations with replacement",
+   "Maximum a posteriori estimation under a Gaussian prior, with the masks acting purely as a regulariser without probabilistic meaning"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R02",
+  "category": "recall",
+  "stem": "A chest radiograph classifier trained with dropout is to report predictive uncertainty using the Monte Carlo dropout procedure. How is that estimate obtained at test time?",
+  "options": [
+   "Dropout is left active and the image is passed through the network repeatedly, with the sample moments of the outputs forming the estimate",
+   "Dropout is switched off and the deterministic output is rescaled by the dropout rate, giving a closed form variance without any sampling",
+   "Dropout masks are averaged into the weights once, and uncertainty is read from the entropy of that single deterministic softmax output",
+   "Dropout is applied to the input image alone, and the variance is computed across the resulting set of randomly perturbed input reconstructions"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R03",
+  "category": "recall",
+  "stem": "In the Monte Carlo dropout treatment of a regression network predicting lesion volume, what constitutes the predictive variance reported for a new scan?",
+  "options": [
+   "The sample variance across the stochastic forward passes together with the inverse model precision, the latter representing observation noise",
+   "The sample variance across the stochastic forward passes alone, since observation noise is already absorbed by the sampled Bernoulli masks",
+   "The entropy of the averaged output, converted into a variance through the second moment of the Bernoulli distribution over the masks",
+   "The squared difference between the deterministic prediction and the mean of the stochastic passes, scaled by the chosen dropout probability value"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R04",
+  "category": "recall",
+  "stem": "What training recipe is specified for constructing the members of a deep ensemble in the original formulation of that method?",
+  "options": [
+   "Random initialisation of each member together with random shuffling of the data points, with the entire training set used by every member",
+   "Bootstrap resampling of the training set for each member, which is widely believed to be essential for obtaining well behaved uncertainty estimates",
+   "Sequential boosting, in which each member is fitted to the residual errors made by the members that were trained before it in sequence",
+   "A shared initialisation differing only in the random dropout masks, so that the members remain close to one another in parameter space"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R05",
+  "category": "recall",
+  "stem": "Which training criterion is adopted as the proper scoring rule for the members of a deep ensemble, and why does it qualify as one?",
+  "options": [
+   "Negative log likelihood, which attains its optimum only when the predicted distribution coincides with the true distribution of the labels",
+   "Classification accuracy, which attains its optimum only when the predicted distribution coincides with the true distribution of the observed labels",
+   "Squared error on the index of the argmax class, which is optimised whenever the ordering of the predicted class scores is left correct",
+   "Expected calibration error by itself, which is zero whenever the mean confidence of the model equals its accuracy within every bin"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R06",
+  "category": "recall",
+  "stem": "Which objective does the Bayes by Backprop procedure optimise when fitting a distribution over the weights of a network?",
+  "options": [
+   "A variational free energy trading the expected data likelihood against the divergence between the weight posterior and the chosen prior",
+   "The exact marginal likelihood of the observed data, computed by integrating analytically over every weight of the network at each step",
+   "A Monte Carlo estimate of the posterior mode, obtained by running Hamiltonian dynamics over the weights between the gradient updates",
+   "A penalised likelihood in which the squared norm of the weights replaces the divergence, giving the same objective as plain weight decay"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R07",
+  "category": "recall",
+  "stem": "How does Bayes by Backprop obtain low variance gradients with respect to the parameters of the variational distribution over weights?",
+  "options": [
+   "Each weight is written as its mean plus a scaled draw from a fixed noise distribution, so gradients reach the mean and the scale directly",
+   "Each weight is drawn from a discrete Bernoulli mask, so gradients are obtained through a straight through estimator applied at each of the layers",
+   "Each weight is drawn by rejection sampling from the true posterior, so unbiased gradients are available without any variational family",
+   "Each weight is held fixed while only the activations are perturbed, so gradients reach the noise scale through the layer outputs alone"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R08",
+  "category": "recall",
+  "stem": "Which prior over weights is recommended for Bayes by Backprop, and how is that prior treated during the course of optimisation?",
+  "options": [
+   "A scale mixture of two zero mean Gaussians, one broad and one very narrow, whose parameters are held fixed throughout the training run",
+   "A single zero mean Gaussian whose variance is learned alongside the weights, letting the prior adapt to the data as training proceeds",
+   "A Laplace prior on every weight, chosen so that the divergence term reduces exactly to the absolute value penalty of sparse regression",
+   "A Dirichlet prior for each layer, which constrains the incoming weights of every unit to lie on the probability simplex during training"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R09",
+  "category": "recall",
+  "stem": "In the heteroscedastic formulation of aleatoric uncertainty for a segmentation network, how is that uncertainty represented and trained?",
+  "options": [
+   "The network emits a per pixel variance that divides the squared residual and is penalised by a logarithmic term, attenuating noisy pixels",
+   "The network emits a single global variance shared by all of the pixels, estimated after training by matching the residuals on a validation split",
+   "The network draws several dropout masks for each pixel and reports their spread, which is the definition of the aleatoric term they adopt",
+   "The network learns a temperature that is applied to the logits, rescaling confidence without altering the residual term inside the loss"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R10",
+  "category": "recall",
+  "stem": "How are the two components of predictive uncertainty distinguished in a Bayesian deep learning model for medical image analysis?",
+  "options": [
+   "Epistemic uncertainty expresses ignorance about the model parameters and shrinks with data, while aleatoric reflects noise inherent to observations",
+   "Aleatoric uncertainty expresses ignorance about the model parameters and shrinks with more data, while epistemic reflects noise inherent to observations",
+   "Both components shrink as the training set grows, differing only in whether they are read from the weights or from the final output layer",
+   "Epistemic uncertainty is measured by the entropy of a single pass, while aleatoric requires sampling many masks from the weight posterior"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R11",
+  "category": "recall",
+  "stem": "In evidential deep learning, how are the outputs of the network mapped onto a distribution over the class probabilities?",
+  "options": [
+   "Outputs are read as non negative evidence, the Dirichlet parameters equal that evidence plus one, and ignorance is the class count over the strength",
+   "Outputs are read as logits, the Dirichlet parameters equal the softmax probabilities, and ignorance is one minus the largest of those probability values",
+   "Outputs parameterise a Gaussian over the logit vector, and ignorance is the trace of its covariance matrix divided by the number of classes",
+   "Outputs are sampled masks, the Dirichlet parameters count the masks voting for each class, and ignorance is the entropy of those counts"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R12",
+  "category": "recall",
+  "stem": "Which regularising term does the evidential deep learning loss add to the expected sum of squares taken over the Dirichlet?",
+  "options": [
+   "A divergence that pulls the Dirichlet formed from the non target evidence toward the uniform density, penalising misleading evidence",
+   "A divergence that pulls the whole predicted Dirichlet toward a peaked density on the target class, sharpening evidence for correct labels",
+   "An entropy bonus applied to the softmax output, encouraging predictions of high confidence once the classifier has reached good accuracy",
+   "A weight decay term applied to the last layer alone, limiting the magnitude of the evidence that any single output unit may contribute"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R13",
+  "category": "recall",
+  "stem": "How is the expected calibration error of a trained classifier computed from its predictions on a held out cohort?",
+  "options": [
+   "As an average over confidence bins, weighted by bin occupancy, of the absolute gap between the accuracy and the mean confidence in the bin",
+   "As an average over confidence bins, weighted by bin occupancy, of the squared gap between the accuracy and the mean confidence in each bin",
+   "As the largest value over the confidence bins of the absolute gap between the accuracy and the mean confidence, across all occupied bins",
+   "As the average negative log likelihood measured on held out data, a quantity that is zero exactly when the classifier is calibrated"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R14",
+  "category": "recall",
+  "stem": "How is temperature scaling fitted and then applied to an already trained pneumonia classifier?",
+  "options": [
+   "One scalar divides every logit before the softmax and is chosen by minimising negative log likelihood on a validation split, weights frozen",
+   "One scalar multiplies every softmax output and is chosen by minimising the classification error on a validation split, with the weights left frozen",
+   "A vector of per class scalars divides the logits and is fitted jointly with the network weights during the last few epochs of training",
+   "One scalar is added to the logit of the predicted class and is chosen by matching top label accuracy measured on the training sample"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R15",
+  "category": "recall",
+  "stem": "Which architectural and regularisation factors have been associated empirically with the miscalibration of modern classifiers?",
+  "options": [
+   "Greater depth and width worsened calibration, removing weight decay worsened it further, and batch normalisation also degraded calibration",
+   "Greater depth and width improved calibration, while removing weight decay and adding batch normalisation left the measured calibration unchanged",
+   "Miscalibration traced mainly to the size of the validation split, with architecture and regularisation exerting a negligible influence",
+   "Miscalibration appeared only in models trained with data augmentation and disappeared once augmentation was removed from the pipeline"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R16",
+  "category": "recall",
+  "stem": "In split conformal prediction with a calibration set of n points and error level alpha, which empirical quantile of the scores forms the threshold?",
+  "options": [
+   "The one at level given by the ceiling of the product of n plus one with one minus alpha, divided by n, taken over the calibration scores",
+   "The one at level exactly one minus alpha, taken over the calibration scores with no finite sample adjustment applied to that level at all",
+   "The one at level given by the ceiling of n times one minus alpha, divided by n plus one, taken over the residuals of the training split",
+   "The mean of the calibration scores plus roughly two standard deviations, which delivers the requested coverage under a normal approximation"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R17",
+  "category": "recall",
+  "stem": "What form of coverage guarantee does split conformal prediction provide, and under what assumption does it hold?",
+  "options": [
+   "Coverage marginal over the joint draw of the calibration and test points, requiring only that those points be exchangeable with each other",
+   "Coverage conditional on the particular test input supplied, requiring only that the calibration and the test points be exchangeable with each other",
+   "Coverage marginal over the joint draw, requiring in addition that the fitted model be correctly specified for the underlying regression",
+   "Coverage that is asymptotic in the calibration set size, with no guarantee available at any finite number of calibration observations"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R18",
+  "category": "recall",
+  "stem": "What validity property holds for conformal predictors operating in the online protocol?",
+  "options": [
+   "They are valid at every step, with the sequence of errors made at successive steps behaving like independent trials at the nominal rate",
+   "They are valid only in the batch protocol, because online updating destroys the exchangeability on which the argument for validity rests",
+   "They are valid only for nonconformity measures derived from a correctly specified parametric family of probabilistic models for the data",
+   "They are valid only in the limit, with the realised error rate converging to the nominal level after a sufficiently long sequence of steps"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R19",
+  "category": "recall",
+  "stem": "In the conformal framework, how are the confidence and the credibility of a point prediction defined from the label p-values?",
+  "options": [
+   "Confidence is one minus the second largest p-value and credibility is the largest p-value, the latter flagging examples that are atypical",
+   "Confidence is the largest p-value and credibility is one minus the second largest, the former flagging examples that are atypical",
+   "Confidence is the softmax probability given to the predicted label and credibility is the entropy of the remaining class probabilities",
+   "Confidence is the width of the output prediction set and credibility is the fraction of calibration points that the set actually covered"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R20",
+  "category": "recall",
+  "stem": "Which score and which evaluation metrics constitute the standard baseline for detecting misclassified and out-of-distribution inputs?",
+  "options": [
+   "The maximum softmax probability, with detection quality summarised by threshold free areas under the receiver operating and precision recall curves",
+   "The maximum softmax probability, with detection quality summarised by the expected calibration error measured on the out-of-distribution set",
+   "The entropy across an ensemble of independently trained networks, summarised by the areas under the receiver operating and precision recall curves",
+   "The reconstruction error of an autoencoder fitted to in-distribution data, thresholded at the largest error observed on the training set"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R21",
+  "category": "recall",
+  "stem": "Beyond the maximum softmax score itself, which additional detector was introduced alongside that baseline when it was first proposed?",
+  "options": [
+   "An abnormality module attached to an auxiliary decoder, which uses reconstruction and hidden representations and improved on the baseline score",
+   "A temperature together with a small input perturbation applied before the softmax, which was introduced later and shown to beat the baseline",
+   "An ensemble of independently trained networks whose disagreement replaced the softmax score, reported as their strongest available detector",
+   "A conformal layer converting softmax outputs into p-values, which supplied finite sample guarantees on the rate of detection errors made"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R22",
+  "category": "recall",
+  "stem": "What is the principal empirical finding of the standard benchmark of predictive uncertainty under dataset shift?",
+  "options": [
+   "Accuracy and the quality of uncertainty both degraded as shift increased, and ensembles proved the most robust of the approaches compared",
+   "Accuracy degraded with shift while calibration was preserved, because post-hoc temperature scaling transferred across the corruption levels",
+   "Calibration degraded with shift while accuracy was preserved, because the corruptions altered confidence without changing the predicted class",
+   "Both accuracy and calibration were preserved by the Bayesian approaches, which matched ensembles at every intensity of corruption tested"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R23",
+  "category": "recall",
+  "stem": "How are coverage and selective risk defined for a classifier that has been equipped with a rejection function?",
+  "options": [
+   "Coverage is the fraction of inputs on which the model chooses to answer, and selective risk is the average loss over just those answered inputs",
+   "Coverage is the fraction of inputs on which the model chooses to abstain, and selective risk is the average loss taken over the whole test set",
+   "Coverage is the accuracy attained on the answered inputs, and selective risk is the fraction of rejected inputs weighted by their confidence",
+   "Coverage is the fraction of classes the model is prepared to predict, and selective risk is the loss measured on the rarest of those classes"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R24",
+  "category": "recall",
+  "stem": "How does the selection with guaranteed risk procedure construct a selective classifier meeting a user specified risk target?",
+  "options": [
+   "It searches over thresholds on a confidence function and certifies a candidate with a generalisation bound, returning one that meets the target",
+   "It retrains the network with an extra rejection class in the output layer, so that abstention is learned jointly with the classification task",
+   "It fits a second network to predict the errors made by the first, and rejects any input for which that predicted error exceeds a fixed value",
+   "It picks the threshold maximising coverage on the training sample and reports the resulting empirical risk without any accompanying bound"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "R25",
+  "category": "recall",
+  "stem": "Which confidence functions are evaluated as the ranking signal inside the selective classification framework for deep networks?",
+  "options": [
+   "The softmax response of the predicted class and a Monte Carlo dropout estimate, either of which ranks inputs before a threshold is applied",
+   "The norm of the loss gradient at the input and the margin to the decision boundary, either of which ranks inputs before thresholding",
+   "The conformal p-value of the predicted label and its credibility, both computed from a held out calibration sample at deployment time",
+   "The predicted Dirichlet strength and its associated vacuity mass, both obtained from an evidential head placed on the trained backbone"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C01",
+  "category": "conceptual",
+  "stem": "A pneumothorax detector uses Monte Carlo dropout and reports low epistemic uncertainty on abdominal radiographs mistakenly sent to it. Why can this happen?",
+  "options": [
+   "The Bernoulli variational family is fitted on the training distribution and its fixed rate bounds how much the sampled functions may diverge",
+   "Dropout removes the aleatoric component from the outputs, so whatever spread remains must originate in label noise present in the training set",
+   "Averaging many stochastic passes is mathematically identical to one deterministic pass, so no uncertainty can be expressed by the procedure",
+   "The divergence term in the dropout objective forces the posterior to equal the prior exactly, leaving no room for data driven variance at all"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C02",
+  "category": "conceptual",
+  "stem": "Why does a deep ensemble typically express greater disagreement than Monte Carlo dropout on inputs far from the training distribution?",
+  "options": [
+   "Independently initialised members settle in distinct regions of the loss surface, so the functions they represent diverge away from the data",
+   "Each member is fitted to a distinct bootstrap replicate, so the spread across members estimates the sampling error of the training sample",
+   "Ensembling averages away the aleatoric component, so the residual spread across the members is a pure measurement of the label noise",
+   "Members occupy one region and differ only through their masks, so their spread reflects the local curvature of the loss around that single region"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C03",
+  "category": "conceptual",
+  "stem": "A prostate lesion segmentation model reports both uncertainty components. What should be expected as the annotated training cohort is substantially enlarged?",
+  "options": [
+   "The epistemic component falls as the cohort grows, whereas the aleatoric component persists because it reflects ambiguity present in the images",
+   "The aleatoric component falls as the cohort grows, whereas the epistemic component persists because it reflects ambiguity present in the acquired images",
+   "Both components fall at the same rate, since both are computed from the same predictive distribution over the segmentation map at test time",
+   "Neither component falls, since the total predictive entropy is fixed by the architecture and can be altered only by rescaling the logits"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C04",
+  "category": "conceptual",
+  "stem": "Why does the learned loss attenuation of a heteroscedastic regression head improve robustness when some training annotations are unreliable?",
+  "options": [
+   "The model may raise its predicted variance on difficult examples, which divides down their residuals and limits their pull on the gradients",
+   "The model may lower its predicted variance on difficult examples, which sharpens their residuals and forces the network to fit them all exactly",
+   "The model discards any example whose residual exceeds a fixed multiple of the standard deviation of the batch before the step is taken",
+   "The model replaces each residual by its sign, so an outlying annotation contributes a bounded gradient whatever its actual magnitude is"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C05",
+  "category": "conceptual",
+  "stem": "Why does fitting a temperature to the logits of a mammography classifier leave its accuracy on the validation set exactly unchanged?",
+  "options": [
+   "Dividing every logit by one positive scalar is a monotone transformation, so the ordering of the classes and hence the argmax is preserved",
+   "The scalar is fitted with accuracy as its objective, so it is selected among the candidate values that happen to leave the error rate untouched",
+   "The scalar is applied after the argmax has been taken, so it modifies only the reported probability of the class that was already chosen",
+   "The scalar shrinks all of the logits toward zero equally, so the argmax can change only for inputs whose top two logits were already tied"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C06",
+  "category": "conceptual",
+  "stem": "Why can a model that always outputs the population prevalence for every chest radiograph obtain an excellent expected calibration error?",
+  "options": [
+   "That error compares mean confidence with accuracy inside bins, so a constant prediction at the base rate is calibrated yet has no discrimination",
+   "That error is a proper scoring rule, so a small value certifies both calibration and discrimination at the operating threshold chosen",
+   "That error is computed only on the predicted class, so a constant prediction at the base rate would necessarily receive a very large reported penalty",
+   "That error weights each bin by its accuracy, so a constant prediction concentrates the score inside one heavily penalised occupied bin"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C07",
+  "category": "conceptual",
+  "stem": "A conformal classifier attains its nominal coverage overall on a multi-site radiography cohort, yet performs poorly at one scanner. Why is this consistent with the theory?",
+  "options": [
+   "The guarantee averages over the population, so a minority subgroup may be systematically undercovered while the overall rate is still attained",
+   "The guarantee is defined separately within each subgroup by construction, so a shortfall at one scanner must appear in the overall rate",
+   "The guarantee needs the calibration points to be independent, so subgroup shortfalls arise only where exchangeability has been violated",
+   "The guarantee holds conditionally whenever the nonconformity score is monotone in the softmax probability that is assigned to the predicted class"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C08",
+  "category": "conceptual",
+  "stem": "A weak histopathology classifier is wrapped in split conformal prediction and produces sets containing almost every class. How should this be understood?",
+  "options": [
+   "Validity does not depend on model quality but efficiency does, so a poorly discriminating model yields valid yet uninformatively large sets",
+   "Validity and efficiency both depend on model quality, so a poorly discriminating model yields sets that fail to cover the true label",
+   "Efficiency does not depend on model quality but validity does, so improving the model tightens coverage while leaving set sizes fixed",
+   "Neither property depends on model quality, since the calibration step alone fixes both the coverage attained and the average size of the sets"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C09",
+  "category": "conceptual",
+  "stem": "A temperature fitted on clean validation data gives limited benefit once the inputs have been corrupted. What explains this behaviour?",
+  "options": [
+   "The scalar encodes one relationship between confidence and accuracy, and that relationship no longer holds once the inputs have been corrupted",
+   "The scalar is fitted on the training split rather than a validation split, so it overfits that split and therefore generalises poorly to any new data",
+   "The scalar alters the predicted class under corruption, so accuracy falls together with calibration once the corruption becomes severe",
+   "The scalar is a vector with one entry per class, so shifts that alter the class frequencies invalidate each of its entries independently"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C10",
+  "category": "conceptual",
+  "stem": "Why do proper scoring rules provide a more complete summary of predictive quality than accuracy when comparing uncertainty methods?",
+  "options": [
+   "They are optimised only by the true predictive distribution, so they reward the sharpness and the calibration of the probabilities jointly",
+   "Accuracy is optimised only by the true predictive distribution, so it rewards the sharpness and the calibration of the probabilities jointly",
+   "They ignore the probability mass placed on incorrect classes, so they isolate discrimination cleanly from any calibration deficiency",
+   "They are unaffected by class imbalance, so their values may be compared directly across cohorts that differ in disease prevalence"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C11",
+  "category": "conceptual",
+  "stem": "How does an evidential classifier represent ignorance about an unfamiliar histology slide without drawing multiple stochastic samples?",
+  "options": [
+   "It places a Dirichlet density over the simplex, so little accumulated evidence yields a flat density that signals ignorance in one pass",
+   "It places a softmax density over the simplex, so little accumulated evidence yields a flat density that signals ignorance in one pass",
+   "It samples the Dirichlet at test time as dropout samples masks, so the spread of those samples is what encodes ignorance about parameters",
+   "It equates the Dirichlet strength with the largest logit, so ignorance is signalled whenever that logit falls under a validated threshold"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C12",
+  "category": "conceptual",
+  "stem": "A radiology classifier is known to be badly overconfident, yet its maximum softmax score separates in-distribution from out-of-distribution studies well. Why?",
+  "options": [
+   "The detection metrics depend only on how the scores order the two groups, so systematic overconfidence can leave that ordering intact",
+   "The detection metrics depend on the absolute values of the scores, so systematic overconfidence necessarily destroys the separation of the groups",
+   "The detection metrics are computed after temperature scaling by definition, so overconfidence is removed before they are evaluated",
+   "The detection metrics reward high entropy on in-distribution inputs, so a confident network is penalised whatever its ordering is"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C13",
+  "category": "conceptual",
+  "stem": "Why are adversarially perturbed examples added to the training of each member in the original deep ensemble recipe?",
+  "options": [
+   "Perturbed neighbours of the training points smooth the predictive distribution locally, which improved the held out likelihood they report",
+   "Perturbed inputs are used only at test time to probe the members, and their disagreement on those inputs is added to the reported predictive variance",
+   "Perturbed inputs substitute for bootstrapping, supplying the diversity across members that differing random initialisations cannot supply",
+   "Perturbed neighbours sharpen the predictive distribution near the training points, which raises accuracy but not the held out likelihood"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C14",
+  "category": "conceptual",
+  "stem": "Weights are pruned from a network trained by Bayes by Backprop using a signal to noise criterion. What justifies that criterion?",
+  "options": [
+   "A weight whose posterior mean is small relative to its posterior deviation carries little information, so removing it costs little accuracy",
+   "A weight whose posterior mean is large relative to its posterior deviation carries little information, so removing it costs very little accuracy",
+   "Weights can be ranked by magnitude alone, since the variational posterior assigns an identical deviation to every weight within a layer",
+   "Weights can be ranked by the gradient magnitude accumulated during training, which the variational objective reports for each weight"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C15",
+  "category": "conceptual",
+  "stem": "In what sense does the divergence term of the variational objective in Bayes by Backprop act as a complexity cost on the fitted model?",
+  "options": [
+   "It measures the number of bits needed to encode the posterior relative to the prior, so it charges the model for departing from that prior",
+   "It measures the number of bits needed to encode the data given the weights, so it grows in proportion to the size of the training sample",
+   "It is a constant once the prior has been chosen, so it displaces the objective without any influence on the weight posterior that is learned",
+   "It equals the entropy of the predictive distribution, so it charges the model directly for producing overconfident outputs at test time"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C16",
+  "category": "conceptual",
+  "stem": "Why is the epistemic rather than the aleatoric component the quantity of interest when a validated model first encounters images from an unseen scanner?",
+  "options": [
+   "Images from an unseen scanner lie away from the training distribution, where the parameters are weakly constrained and model disagreement grows",
+   "Images from an unseen scanner carry greater observation noise, which the learned variance head reports directly as an increase in spread",
+   "Images from an unseen scanner alter the class prevalence, which the epistemic term tracks because it is defined on the marginal over labels",
+   "Images from an unseen scanner raise the irreducible ambiguity of the labels, and that ambiguity is precisely what the epistemic term actually measures"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C17",
+  "category": "conceptual",
+  "stem": "How do the guarantees offered by selective classification and by conformal prediction differ for a deployed diagnostic model?",
+  "options": [
+   "Selective classification bounds the error rate among answered cases, whereas conformal bounds the chance that an output set omits the true label",
+   "Selective classification bounds the chance that an output set omits the true label, whereas conformal bounds the error rate among answered cases",
+   "Both bound the error rate among the answered cases, differing only in whether the argument assumes exchangeability or full independence",
+   "Both bound the size of the output set, differing only in whether abstention is expressed as an empty set or as a set containing all labels"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C18",
+  "category": "conceptual",
+  "stem": "What does a risk coverage curve computed on a validation cohort tell an implementation team about a diagnostic classifier?",
+  "options": [
+   "Selective risk falls as coverage is reduced when the confidence function ranks errors well, so the curve traces the attainable trade-offs",
+   "Selective risk rises as coverage is reduced for any confidence function, because abstaining discards information from the risk estimate",
+   "Selective risk stays constant across coverage whenever the classifier is calibrated, so the curve is flat for any well calibrated network",
+   "Selective risk equals the full coverage risk multiplied by the coverage, so the curve is a straight line through the origin by construction"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C19",
+  "category": "conceptual",
+  "stem": "Why does fitting a temperature on in-distribution data typically yield a smaller improvement for a deep ensemble than for a single network?",
+  "options": [
+   "Averaging members already softens the predictive distribution, so a scalar fitted on clean data has comparatively little left to correct",
+   "Averaging members sharpens the predictive distribution, so a temperature above one must be applied before an ensemble can be calibrated",
+   "Averaging members leaves calibration untouched, so the scalar found for one single network transfers to the ensemble without any change",
+   "Averaging members removes the need for a validation split, since the spread across members is itself an unbiased estimate of the error"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C20",
+  "category": "conceptual",
+  "stem": "A conformal system is calibrated using several radiographs per patient and tested on other radiographs from the same patients. What is the consequence?",
+  "options": [
+   "Images from one patient are dependent, so calibration and test points are not exchangeable and realised coverage may fall below the target",
+   "Images from one patient are dependent, so realised coverage becomes conservative and the output sets are wider than the level requires",
+   "Images from one patient are identically distributed, so exchangeability is satisfied and realised coverage is preserved at the target level",
+   "Images from one patient affect efficiency alone, since the validity argument requires full independence rather than mere exchangeability"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C21",
+  "category": "conceptual",
+  "stem": "A nodule classifier is applied to a low dose computed tomography protocol with visibly greater image noise. How does this affect the uncertainty components?",
+  "options": [
+   "The added acquisition noise raises the aleatoric component, and that increase cannot be removed by collecting further training examples",
+   "The added acquisition noise raises the epistemic component, and that increase cannot be removed by collecting further training examples",
+   "Neither component changes, since uncertainty is a property of the fitted model parameters rather than of the images given as its input",
+   "The aleatoric component falls, because the smoother reconstructions present the classifier with fewer ambiguous fine grained details"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C22",
+  "category": "conceptual",
+  "stem": "Why is total predictive entropy an imperfect signal for detecting studies from an unfamiliar scanner in a deployed classifier?",
+  "options": [
+   "The total mixes both components, so an inherently ambiguous but familiar study can score as highly as a genuinely unfamiliar study does",
+   "The total isolates the epistemic component, so an inherently ambiguous but familiar study is always scored as a familiar study under it",
+   "The total isolates the aleatoric component, so unfamiliar studies cannot raise it however much the stochastic passes may disagree",
+   "The total does not depend on the number of stochastic passes drawn, so it cannot reflect any disagreement among those sampled passes"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C23",
+  "category": "conceptual",
+  "stem": "An engineer raises the number of Monte Carlo dropout passes from twenty to two hundred for a brain magnetic resonance classifier. What does this achieve?",
+  "options": [
+   "It refines the Monte Carlo estimate of the predictive moments, while the posterior spread that those moments estimate is itself unchanged",
+   "It shrinks the posterior itself, so that the epistemic component falls toward zero as the number of forward passes continues to grow",
+   "It raises the estimated variance monotonically, since every additional sampled mask contributes a further source of noise to the average",
+   "It changes the aleatoric component alone, because the estimate of observation noise depends on how many samples have been averaged"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C24",
+  "category": "conceptual",
+  "stem": "Why can the expected calibration error look small for a screening model that is badly overconfident on the rare positive cases?",
+  "options": [
+   "Most occupied bins are filled by confident negatives, so a large discrepancy confined to the few positive cases barely moves the average",
+   "Most occupied bins are filled by uncertain positives, so a small discrepancy on the negative cases comes to dominate the reported average",
+   "The binning scheme guarantees equal representation of the classes, so the prevalence of disease cannot influence the reported average",
+   "The statistic becomes undefined at low prevalence, because empty bins cannot contribute an accuracy value to the weighted average"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "C25",
+  "category": "conceptual",
+  "stem": "Why might a variational Bayesian network be outperformed under corruption by a simple ensemble, despite resting on a more principled derivation?",
+  "options": [
+   "The chosen variational family and the resulting approximation error limit posterior fidelity, so principled derivation alone secures nothing",
+   "The exact posterior is recovered by such methods, so weaker performance must instead be traced to insufficient sampling at test time",
+   "The prior is selected to match the corruption, so any degradation observed indicates that the likelihood term had been misspecified",
+   "Such methods optimise accuracy rather than likelihood, so their behaviour under corruption is not part of the training objective at all"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X01",
+  "category": "counterintuitive",
+  "stem": "The calibration of a shallow older network was compared with that of a modern deep residual network of higher accuracy. What was observed?",
+  "options": [
+   "The modern and more accurate network was the worse calibrated of the two, with its confidence exceeding its accuracy systematically",
+   "The modern and more accurate network was the better calibrated of the two, since higher accuracy makes confidence scores more reliable",
+   "Calibration was essentially unchanged across the generations, since the softmax always yields probabilities matching empirical frequencies",
+   "The modern network proved underconfident, so its reported probabilities fell below the accuracy observed within each of the bins"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X02",
+  "category": "counterintuitive",
+  "stem": "Among the standard post-hoc recalibration methods, how does single parameter temperature scaling fare against the more expressive alternatives?",
+  "options": [
+   "It matched or exceeded the vector and matrix variants on most datasets, despite having far fewer fitted parameters than they did",
+   "The matrix variant surpassed the simpler methods, because its additional parameters permit a closer fit to the validation data",
+   "Per class isotonic regression dominated every parametric method once the validation split exceeded a few hundred labelled examples",
+   "Histogram binning was preferred, because it is the only listed method that preserves the accuracy of the underlying classifier"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X03",
+  "category": "counterintuitive",
+  "stem": "How does the quality of the predictive uncertainty from a deep ensemble behave as further members are added to it?",
+  "options": [
+   "A small number of members, of the order of five, already captures most of the gain, with returns diminishing quickly beyond that",
+   "The gain grows roughly linearly in the number of members, so a large ensemble is needed before any real improvement becomes visible",
+   "A single network with dropout matches the ensemble, since both average over an implicit collection of related sub-networks",
+   "Members must be trained on disjoint partitions of the data before any improvement in the held out likelihood can be observed"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X04",
+  "category": "counterintuitive",
+  "stem": "What has been reported about applying bootstrap resampling when constructing the members of a deep ensemble?",
+  "options": [
+   "It was unnecessary and could degrade results, since each member then sees a smaller effective sample of the available training data",
+   "It was essential, since only independent resamples make the spread of predictions across the members a valid measure of uncertainty",
+   "It was superseded by bagging over augmentations, which is instead described as necessary for obtaining well calibrated outputs",
+   "It was applied to the labels rather than the inputs, which supplied the diversity that differing random seeds alone could not"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X05",
+  "category": "counterintuitive",
+  "stem": "Test error and test negative log likelihood were tracked across the epochs of training a modern classifier. What pattern was described?",
+  "options": [
+   "The likelihood on held out data worsened in later epochs while the error continued to fall, so the model overfitted the likelihood alone",
+   "The two quantities moved together throughout, so stopping early on either of them would have selected precisely the same model",
+   "The likelihood improved while the error worsened, showing that the model traded away discrimination for better calibrated output probabilities",
+   "Both quantities plateaued once training accuracy saturated, leaving calibration unchanged for the remainder of the training run"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X06",
+  "category": "counterintuitive",
+  "stem": "A conformal wrapper is applied to a classifier that performs barely better than chance on an external cohort. What happens to the coverage guarantee?",
+  "options": [
+   "It continues to hold, because validity follows from exchangeability of the scores, although the resulting sets are large and uninformative",
+   "It fails, because a poor model produces nonconformity scores that no longer reflect the true distribution of the labels that are being predicted",
+   "It holds only once the model has been temperature scaled on the same split that was used to compute the conformal calibration quantile",
+   "It is restored automatically, because the calibrated quantile shrinks in response to the reduced validation accuracy of the model"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X07",
+  "category": "counterintuitive",
+  "stem": "An institution can spare only two hundred labelled studies for conformal calibration. What does the theory say about the coverage it will obtain?",
+  "options": [
+   "The guarantee holds in expectation at any calibration size, and a larger set mainly reduces the variability of the coverage realised",
+   "The guarantee holds only for large calibration sets, so a set of this size will systematically undercover the requested nominal level",
+   "Coverage rises above the nominal level as the calibration set grows, since the adjusted quantile becomes progressively more conservative",
+   "Coverage depends on the size of the test set rather than the calibration set, so enlarging the calibration split changes nothing here"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X08",
+  "category": "counterintuitive",
+  "stem": "The maximum softmax score gives strong aggregate detection performance. What does that leave true of individual out-of-distribution inputs?",
+  "options": [
+   "Some out-of-distribution inputs still receive higher scores than correctly classified inputs, though the two score distributions separate on average",
+   "Out-of-distribution inputs always receive lower scores than in-distribution inputs, and that strict ordering is what makes the baseline detector work",
+   "Out-of-distribution inputs receive scores close to the uniform value, so a threshold at one divided by the number of classes will suffice",
+   "Out-of-distribution inputs receive scores that are calibrated probabilities of lying outside the training distribution after training ends"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X09",
+  "category": "counterintuitive",
+  "stem": "Uncertainty methods were ranked both on clean data and under corruption in a large benchmark. What did the comparison of those rankings show?",
+  "options": [
+   "Relative performance measured on clean data did not predict relative performance under corruption, so shift has to be evaluated directly",
+   "Relative performance measured on clean data carried over to corrupted data, so clean calibration served as a sufficient screening test",
+   "The ranking reversed exactly under corruption, so the worst method on clean data was reliably the best once corruption became severe",
+   "The ranking was uninformative in both settings, since all of the methods achieved indistinguishable calibration in every condition tested"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X10",
+  "category": "counterintuitive",
+  "stem": "A triage model abstains on the twenty per cent of chest radiographs it scores as least confident, yet its error rate on the remainder barely improves. Why?",
+  "options": [
+   "If the confidence function orders errors poorly, the rejected cases contain few errors and the accepted subset is little safer than before",
+   "Abstention always lowers the error among accepted cases, so the observation must reflect a defect in how the error rate was computed",
+   "Abstention raises the error among accepted cases whenever coverage falls below one half, which follows directly from the risk coverage relation",
+   "Abstention alters coverage but never selective risk, since the two quantities are computed from the very same confidence threshold"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X11",
+  "category": "counterintuitive",
+  "stem": "A borderline dysplastic lesion is scored with high uncertainty by a histopathology model. What happens to that uncertainty as similar cases are added to training?",
+  "options": [
+   "The ambiguity of such lesions remains, since additional examples cannot resolve uncertainty that arises within the images themselves",
+   "The uncertainty falls in proportion to the square root of the number of added examples, as it would for any ordinary sample estimate",
+   "The uncertainty falls only if the added examples come from the same laboratory, otherwise the epistemic component absorbs the ambiguity",
+   "The uncertainty rises with more data, because the model uncovers further sources of disagreement among the reporting pathologists"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X12",
+  "category": "counterintuitive",
+  "stem": "Temperature scaled models were evaluated across increasing intensities of corruption. What happened to their calibration at the highest intensities?",
+  "options": [
+   "The scaled models were often worse calibrated than the unscaled ones, because the temperature fitted on clean data was too small there",
+   "The scaled models remained the best calibrated throughout, because a fitted temperature corrects overconfidence wherever it may arise",
+   "The scaled models lost accuracy under corruption, because the fitted temperature altered the ranking of the class scores at test time",
+   "The temperature had no measurable effect under corruption, since rescaling logits cannot change any of the calibration statistics"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X13",
+  "category": "counterintuitive",
+  "stem": "An evidential classifier accumulates strong evidence for two competing classes on an ambiguous slide. What does its vacuity based uncertainty mass show?",
+  "options": [
+   "The mass is low despite the ambiguity, because that measure reflects the total evidence gathered rather than the conflict between classes",
+   "The mass is high, because a Dirichlet cannot concentrate anywhere while two classes are competing for the available probability mass",
+   "Such conflict cannot arise, because the evidence outputs of the network are constrained to sum to one for each of the inputs that are presented",
+   "The conflict raises the Dirichlet strength above the number of classes, a condition the loss penalises through its divergence term"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X14",
+  "category": "counterintuitive",
+  "stem": "A team tunes the dropout rate of a chest computed tomography model purely to maximise validation accuracy, then uses Monte Carlo dropout. What is the concern?",
+  "options": [
+   "The rate also fixes the spread of the approximate posterior, so uncertainty obtained at the accuracy optimal value can be arbitrary",
+   "The rate affects only regularisation strength, so the uncertainty estimates are unaffected by whichever value happens to be chosen",
+   "The rate must equal one half for the variational interpretation to be valid, so any tuning at all invalidates the derivation used",
+   "The rate is re-estimated at test time from validation residuals, so the value chosen during training has no bearing on the estimates"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X15",
+  "category": "counterintuitive",
+  "stem": "Evidential deep learning yields an explicit measure of ignorance from a single deterministic forward pass. Why is repeated sampling not required?",
+  "options": [
+   "The network emits the parameters of a distribution over class probabilities, so ignorance is read from those parameters in one pass",
+   "Any usable measure of ignorance requires repeated stochastic passes, since uncertainty is defined as the spread across those samples",
+   "A single pass suffices only when the network is a member of an ensemble whose weights have already integrated over the posterior",
+   "A single pass yields the aleatoric component alone, so ignorance about parameters cannot be expressed without sampling the masks"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X16",
+  "category": "counterintuitive",
+  "stem": "A five member ensemble assigns high confidence to a class on radiographs from an unseen imaging device. How should this behaviour be regarded?",
+  "options": [
+   "Members trained on the same cohort can agree confidently on unfamiliar inputs, so ensembling reduces but does not remove overconfidence",
+   "Members always disagree on unfamiliar inputs, so an ensemble cannot be confidently mistaken outside the distribution it was trained on",
+   "Members agree only once an ensemble has been distilled into a single network, and it is that distillation which reintroduces confidence",
+   "Members disagree in proportion to the severity of the shift, so their spread is a calibrated estimate of the error rate under shift"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X17",
+  "category": "counterintuitive",
+  "stem": "The weight decay coefficient was varied while both test error and calibration were recorded. What relationship between the two was reported?",
+  "options": [
+   "Calibration continued improving as weight decay grew past the value that minimised test error, so the two optima did not coincide",
+   "Calibration was best at the coefficient minimising test error, since both quantities benefit from the same amount of regularisation",
+   "Calibration was independent of weight decay once batch normalisation layers were present anywhere within the network architecture",
+   "Calibration worsened monotonically as weight decay grew, because shrinking the logits renders the network systematically underconfident"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X18",
+  "category": "counterintuitive",
+  "stem": "A thresholded conformal procedure occasionally returns an empty label set for a magnetic resonance study. How should such an output be interpreted?",
+  "options": [
+   "No label scored above the calibrated threshold, which marks the study as unlike the calibration data and warrants human attention",
+   "It indicates an implementation fault, since a valid procedure is obliged to output at least one candidate label for every input that it receives",
+   "It indicates complete confidence in the leading class, which the procedure encodes by discarding all of the alternative labels",
+   "It counts as covering the truth, since the guarantee constrains only the average size of the sets that the procedure actually produces"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X19",
+  "category": "counterintuitive",
+  "stem": "The plain softmax response was compared with a Monte Carlo dropout estimate as the ranking signal for abstention. What was found?",
+  "options": [
+   "The plain softmax response ranked inputs comparably well, performing on a par with the sampling based estimate in their experiments",
+   "The sampling based estimate dominated everywhere, since only sampling can reflect uncertainty about the parameters of the network",
+   "Neither signal was usable without recalibration, because raw scores from modern networks are known to be badly overconfident",
+   "The plain softmax succeeded only after temperature scaling, which is what renders its ordering of the inputs informative at all"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X20",
+  "category": "counterintuitive",
+  "stem": "A department has an already trained segmentation network that used dropout throughout training. What must be done to obtain Bayesian uncertainty from it?",
+  "options": [
+   "Nothing further need be trained, since the existing weights can be sampled with dropout left active during inference to obtain estimates",
+   "A separate Bayesian model must be trained from scratch, since a standard network carries no information at all about parameter uncertainty",
+   "Each dropout layer must be replaced by a Gaussian variational layer and the network retrained before any sampling becomes valid",
+   "The network must be fine tuned with a divergence term added, since otherwise the sampled outputs correspond to no posterior at all"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X21",
+  "category": "counterintuitive",
+  "stem": "What assumption about the data generating process does the validity of conformal prediction require?",
+  "options": [
+   "Only that the observations be exchangeable, with validity holding without any parametric assumption about the underlying distribution",
+   "That the observations be independent and identically distributed from a distribution belonging to a known parametric family of models",
+   "That the nonconformity measure be a likelihood ratio, since otherwise the resulting p-values will not be uniformly distributed",
+   "That the underlying model be correctly specified, since p-values are computed from the fitted predictive density of that model"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X22",
+  "category": "counterintuitive",
+  "stem": "Smoothed conformal predictors break ties among nonconformity scores at random. What does that randomisation achieve?",
+  "options": [
+   "It makes the realised error rate exactly the nominal level rather than merely bounded below it, removing residual conservatism",
+   "It can only damage validity, since injecting extra noise into the procedure must inflate the error rate that is actually realised",
+   "It is what secures exchangeability, without which the calibration scores could not legitimately be compared with one another",
+   "It replaces the finite sample quantile adjustment, which becomes unnecessary once the smoothed version of the predictor is used"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X23",
+  "category": "counterintuitive",
+  "stem": "In which settings does the modelling of each of the two uncertainty components matter most for a deployed vision model?",
+  "options": [
+   "Modelling aleatoric uncertainty matters most when data are plentiful, while epistemic matters most for small datasets and safety cases",
+   "Modelling epistemic uncertainty matters most when data are plentiful, since more parameters can then be constrained by the extra examples",
+   "Both matter equally at every dataset size, since the predictive distribution combines them into a single reported measure of spread",
+   "Neither matters once the dataset is large, since the predictive distribution then collapses onto the true conditional distribution"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X24",
+  "category": "counterintuitive",
+  "stem": "An engineer sets the abstention threshold at the value where selective risk on the validation split exactly equals the required target. Why is this inadequate?",
+  "options": [
+   "An estimate that just meets the target will breach it about half the time on new data, so a certified threshold must be stricter",
+   "An estimate meeting the target on calibration data will hold on test data, since both samples are drawn from the same distribution",
+   "The threshold should instead be looser, since the bound must account for the reduced sample remaining after cases are rejected",
+   "No adjustment is needed provided coverage stays above one half, where the empirical risk becomes an unbiased estimate of risk"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "X25",
+  "category": "counterintuitive",
+  "stem": "After a mammography model abstains on all cases below its confidence threshold, several missed cancers remain among the accepted cases. Why is this expected?",
+  "options": [
+   "Confidently mistaken cases persist after abstention, since a confidence score ranks inputs by risk rather than identifying the errors",
+   "All errors are removed by abstention, so the finding indicates that the confidence threshold was applied to the wrong output value",
+   "The remaining errors are all cases of high aleatoric uncertainty, which the confidence function deliberately excludes by design",
+   "The remaining errors disappear once coverage is set below the accuracy that the classifier attains when it answers every case"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A01",
+  "category": "applied",
+  "stem": "A hospital wishes to deploy a chest radiograph triage model that abstains often enough to keep the error rate among answered cases below a stated target. How should the threshold be set?",
+  "options": [
+   "Estimate it on labelled data held out from the deployment population and certify it with a bound at the required risk before going live",
+   "Estimate it on the training data at the required risk, since the model has already seen those cases and ranks them more reliably",
+   "Choose the threshold that maximises accuracy at full coverage, then abstain on any case scoring below the mean confidence value",
+   "Use a threshold of one half for a binary output, since a confidence above that level indicates that the positive class is the more probable"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A02",
+  "category": "applied",
+  "stem": "A model developed at two academic centres is evaluated prospectively at a third hospital. What should the external validation report contain about its probabilities?",
+  "options": [
+   "Accuracy and calibration reported separately for the new site, since a model can retain discrimination while its probabilities drift badly",
+   "Pooled accuracy alone, since adequate calibration follows automatically from adequate discrimination on the pooled evaluation cohort",
+   "Pooled calibration alone, since discrimination is a property of the architecture and therefore cannot change between different acquisition sites",
+   "The calibration curve from the development cohort, since it characterises the probabilities the network was actually optimised to emit"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A03",
+  "category": "applied",
+  "stem": "A conformal wrapper is being calibrated for a whole slide histopathology classifier that operates on tissue patches. How should the calibration split be constructed?",
+  "options": [
+   "Hold out entire slides and patients for calibration, so that calibration and test cases are exchangeable at the level of the patient",
+   "Hold out patches drawn at random from every slide, so that the calibration set spans the full range of appearances in the cohort",
+   "Reuse the training patches for calibration, so that the largest possible sample is available for estimating the required quantile",
+   "Use the test patches themselves for calibration, so that the quantile reflects the distribution that is actually encountered at deployment"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A04",
+  "category": "applied",
+  "stem": "A stroke computed tomography service must choose between a five member ensemble and twenty Monte Carlo dropout passes under a fixed hardware budget. What distinguishes them?",
+  "options": [
+   "The ensemble holds one full set of weights per member in memory, whereas dropout sampling reuses a single set across the repeated passes",
+   "The ensemble holds only one set of weights in memory, whereas dropout sampling must instantiate a distinct network for each mask drawn",
+   "The two impose identical memory and time costs, since each stochastic pass amounts to loading a separate copy of the model parameters",
+   "Neither imposes extra cost at deployment, since both can be collapsed into one deterministic pass without losing the uncertainty estimate"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A05",
+  "category": "applied",
+  "stem": "A differential diagnosis tool returns a conformal label set at the ninety per cent level for each magnetic resonance study. What does that level convey to the reporting radiologist?",
+  "options": [
+   "Over the validated population, the set contains the true finding in about ninety per cent of studies at that stated error level",
+   "For this particular study, the leading listed finding is correct with probability ninety per cent given the images that were supplied",
+   "Over the validated population, about ninety per cent of studies will be referred for a second opinion at that stated error level",
+   "For this particular study, the calibration error of the model on the validation cohort was ninety per cent at the chosen level"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A06",
+  "category": "applied",
+  "stem": "A radiology department introduces a new magnetic resonance sequence six months after deploying a classifier. What monitoring signal will detect the change earliest?",
+  "options": [
+   "The distribution of confidence scores and the abstention rate over time, since a rising rejection rate can signal a change in acquisition",
+   "The training loss recomputed on the original development cohort, since a change there is the earliest indication of acquisition drift",
+   "The prevalence of predicted classes alone, since prevalence is invariant to acquisition and a change therefore implies a drift in the labels",
+   "Only the subset with adjudicated labels, since drift can be measured solely where ground truth has been established by the readers"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A07",
+  "category": "applied",
+  "stem": "A site wishes to recalibrate a deployed classifier locally using temperature scaling. What does the site need in order to fit the scalar?",
+  "options": [
+   "A labelled sample from the local population, since the scalar is fitted by minimising a likelihood computed on labelled examples",
+   "Unlabelled local images are sufficient, since the scalar is fitted by minimising the entropy of the predictions made on those images",
+   "No local data at all, since a scalar fitted on the development cohort transfers to any site running the identical architecture",
+   "Only the local confusion matrix, since the scalar can be recovered from the accuracy observed at each level of reported confidence"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A08",
+  "category": "applied",
+  "stem": "A breast screening programme adopts a model that abstains on uncertain cases. What is the appropriate handling of the abstained cases and the abstention rate?",
+  "options": [
+   "Route them to a human reader and size the abstention rate to the reading capacity that the programme actually has available",
+   "Route them to a second automated model, since a different architecture will be certain where the first model happened to be uncertain",
+   "Report them as negative, since the model has found insufficient evidence to raise a positive finding on those particular studies",
+   "Repeat the acquisition for them, since uncertainty in the output indicates that the image quality was inadequate for interpretation"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A09",
+  "category": "applied",
+  "stem": "A conformal system is to support a rule out decision in an emergency department. How should the error level be chosen?",
+  "options": [
+   "From the clinically tolerable rate of missed diagnoses, accepting that a stricter level yields larger and less specific label sets",
+   "From the measured accuracy of the model, so that the coverage of the sets matches what the classifier already achieves unaided",
+   "At the smallest value the calibration sample can support, since tighter coverage is always preferable in a clinical application of this kind",
+   "From the prevalence of the target condition, so that the expected number of covered labels equals the number of positive cases"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A10",
+  "category": "applied",
+  "stem": "An informatics team is costing a five member ensemble for production radiology inference. What is the principal cost profile they should anticipate?",
+  "options": [
+   "Training cost multiplies with the number of members, while inference can be parallelised across the available accelerator devices",
+   "Training cost is unchanged by the number of members, while inference cost grows in proportion to how many members are served",
+   "Both training and inference costs are unchanged, since members can share every layer except the final classification head",
+   "Both costs fall relative to a single model, since each member may be trained to lower accuracy without harming the ensemble"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A11",
+  "category": "applied",
+  "stem": "A reporting interface can display the two uncertainty components separately. What is the clinical rationale for keeping them apart rather than summing them?",
+  "options": [
+   "Ambiguity in the image and unfamiliarity of the model call for different responses, the first further imaging and the second human review",
+   "A single combined number is preferable, since the two components become indistinguishable once the predictive distribution is formed",
+   "Only unfamiliarity should be shown, since ambiguity within the image is already apparent to the reader and adds nothing further to the report",
+   "Only ambiguity should be shown, since unfamiliarity is a property of the development data rather than of this patient's examination"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A12",
+  "category": "applied",
+  "stem": "A conformal system has been running silently for a year alongside routine reporting. What ongoing measurement is required to sustain its guarantee?",
+  "options": [
+   "Realised coverage tracked on adjudicated cases over time, since exchangeability with the calibration sample can fail as practice changes",
+   "No measurement is required, since the finite sample guarantee was established before the system was first placed into routine use",
+   "The quantile recomputed from incoming unlabelled cases, since the distribution of their scores determines the coverage attained",
+   "Average set size alone, since coverage is fixed by construction and cannot vary once the calibration threshold has been chosen"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A13",
+  "category": "applied",
+  "stem": "A model is deployed for screening in a population where disease prevalence is under one per cent. Why does calibration of the probabilities matter so much there?",
+  "options": [
+   "A small absolute excess in confidence generates many false alarms at such prevalence, so referral rules need probabilities that are accurate",
+   "Calibration is irrelevant at such prevalence, because the ranking of cases alone determines which of them will be referred onward",
+   "Overconfidence is harmless at such prevalence, because the referral threshold can simply be raised until the alarm rate is acceptable",
+   "Calibration is guaranteed at such prevalence, because nearly all predictions fall inside the confident negative bin of the reliability plot itself"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A14",
+  "category": "applied",
+  "stem": "An intracranial haemorrhage triage model must return a result within a latency budget that permits only one forward pass. Which approach fits that constraint?",
+  "options": [
+   "An evidential output head, which yields an explicit measure of ignorance from the single deterministic pass that the budget permits",
+   "A ten member ensemble, which yields an explicit measure of ignorance from one pass because its members are evaluated in a batch",
+   "Monte Carlo dropout, which yields an explicit measure of ignorance from one pass once its masks are averaged into the weights",
+   "Temperature scaling, which yields an explicit measure of ignorance from one pass by converting the logits into a calibrated variance"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A15",
+  "category": "applied",
+  "stem": "External validation shows that a deployed classifier has lost both calibration and discrimination at a new site. What can local recalibration alone accomplish?",
+  "options": [
+   "It adjusts the reported probabilities without moving the decision boundary, so it cannot repair a genuine loss of discrimination",
+   "It adjusts the decision boundary, so it can repair a loss of discrimination without requiring any further labelled data locally",
+   "It is equivalent to retraining, since both minimise a likelihood on the local data using the very same optimisation procedure",
+   "It requires more labelled data than retraining, since a separate scalar must be estimated at every level of reported confidence"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A16",
+  "category": "applied",
+  "stem": "A tumour delineation model produces a per voxel uncertainty map alongside its contour on magnetic resonance images. How should this be presented for radiotherapy planning?",
+  "options": [
+   "As a band of varying width around the contour, so the planner can see where the boundary is least determined by the imaging data",
+   "As a filtered contour with uncertain voxels deleted, so the reported foreground region contains only voxels the model is confident about",
+   "As one summary number for the whole volume, since the spatial detail of the map cannot be interpreted by planners during contouring",
+   "As a replacement for the predicted probability map, since the uncertainty map already encodes where the tumour boundary is located"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A17",
+  "category": "applied",
+  "stem": "Three pathologists disagree about the grade of many slides in a training cohort, and their majority vote is used as the label. How does this affect deployed uncertainty?",
+  "options": [
+   "Reader disagreement appears as aleatoric uncertainty on similar slides, and it persists even when the training cohort is greatly enlarged",
+   "Reader disagreement appears as epistemic uncertainty on similar slides, and it persists even when the training cohort has been greatly enlarged",
+   "Reader disagreement is eliminated by the majority vote, after which the predictive distribution becomes a point mass on the chosen label",
+   "Reader disagreement appears only in the calibration error, since it concerns the labels rather than the probabilities the model outputs"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A18",
+  "category": "applied",
+  "stem": "A chest radiograph classifier occasionally receives mis-routed studies of other body regions. How should a softmax based rejection threshold be established?",
+  "options": [
+   "From the score distribution on held out in-distribution studies, choosing a threshold that retains an acceptable proportion of them",
+   "From a collected sample of out-of-distribution images, choosing a threshold that will transfer to any unfamiliar input met later",
+   "No threshold is needed, since a classifier trained on chest images assigns approximately uniform scores to other body regions",
+   "From each incoming study individually, since the scale of the softmax scores depends on the acquisition parameters that were used"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A19",
+  "category": "applied",
+  "stem": "A clinical service must decide what fraction of studies its readers can absorb from an abstaining model. What should the development team present to support that decision?",
+  "options": [
+   "The risk coverage curve, so the service can pick an abstention rate that matches its review capacity and its tolerance for error",
+   "The accuracy at full coverage, since the abstention rate follows from that figure once the target error rate has been specified",
+   "The calibration curve, since it determines by itself the abstention rate that will achieve any specified level of selective error",
+   "The area under the receiver operating curve, since abstention thresholds are set from the ranking rather than the achieved risk"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A20",
+  "category": "applied",
+  "stem": "A regulator asks why a held out test split from the development cohort is insufficient evidence of safety for a diagnostic model. What is the substantive answer?",
+  "options": [
+   "That split shares acquisition protocols and case mix with the training data, so it cannot reveal degradation under a genuine shift",
+   "That split is too small, so the confidence intervals around the reported performance metrics remain too wide to be informative",
+   "That split was labelled by the same readers as the training data, so its labels are noisier than labels from any external site",
+   "That split was consumed during early stopping, so any metric computed on it merely reflects the value of the training loss"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A21",
+  "category": "applied",
+  "stem": "A conformal system for differential diagnosis uses an adaptive score rather than a fixed threshold on the top probability. What behaviour should clinicians expect?",
+  "options": [
+   "Set size varies with difficulty, widening on ambiguous studies and narrowing on clear ones while overall coverage is maintained",
+   "Set size stays constant across studies, since the coverage guaranteed by the procedure is identical for every input presented",
+   "Set size narrows on ambiguous studies, because the calibrated quantile shrinks as the entropy of the predicted distribution grows",
+   "Set size is fixed by the prevalence of each diagnosis, so rare conditions are excluded from the sets that the system reports"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A22",
+  "category": "applied",
+  "stem": "A deployed model is monitored using only unlabelled inputs because adjudicated outcomes arrive months later. What can that monitoring legitimately establish?",
+  "options": [
+   "Statistics of the scores can flag a probable change early, but confirming any change in the error rate still requires adjudicated outcomes",
+   "Statistics of the scores measure the error rate directly, so adjudicated outcomes become unnecessary once monitoring is in place",
+   "Statistics of the scores are uninformative, since confidence values cannot move unless the labels themselves have changed at the deployment site",
+   "Statistics of the scores detect label shift only, since a change in the inputs leaves the softmax outputs of a trained network fixed"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A23",
+  "category": "applied",
+  "stem": "A vendor must choose one uncertainty method for a product to be sold to hospitals with heterogeneous scanners. What does the shift benchmark literature support?",
+  "options": [
+   "Preferring an ensemble where robustness to acquisition change matters, accepting the additional training and serving cost it entails",
+   "Preferring a single temperature scaled model, since the fitted scalar adapts automatically as the input distribution changes at a site",
+   "Preferring whichever method calibrates best on the internal validation cohort, since that ordering carries over to the shifted setting",
+   "Preferring a variational model, since its posterior is exact and therefore remains valid under any change in the acquisition process"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A24",
+  "category": "applied",
+  "stem": "A confidence threshold that produced a ten per cent abstention rate at the development hospital yields thirty per cent at a new hospital. What is the correct interpretation?",
+  "options": [
+   "Score distributions move with acquisition and case mix, so a threshold fixed at one site does not transfer unchanged to another",
+   "Score distributions are site invariant after the softmax, so a fixed threshold must produce the same abstention rate everywhere",
+   "Score distributions move only when prevalence changes, so a threshold transfers wherever the case mix has been kept constant",
+   "Score distributions move with acquisition, so thresholds should be replaced by the mean confidence computed on each daily batch"
+  ],
+  "answer": 0
+ },
+ {
+  "qid": "A25",
+  "category": "applied",
+  "stem": "A structured report will carry an uncertainty score from an automated model. What accompanying documentation makes that score interpretable to the reading clinician?",
+  "options": [
+   "The data the score was calibrated on and the population it was validated in, since it is not a probability of harm to this patient",
+   "The architecture used and the number of stochastic passes drawn, since those determine how the score should be read clinically",
+   "Nothing beyond the final decision, since numerical uncertainty is known to confuse readers during the interpretation of studies",
+   "The accuracy attained on the training cohort, since that figure gives the reader the probability that this prediction is correct"
+  ],
+  "answer": 0
+ }
+]

@@ -1,0 +1,19 @@
+# analysis only (CPU)
+numpy>=1.26
+pandas>=1.5
+scipy>=1.10
+scikit-learn>=1.2
+statsmodels>=0.14
+matplotlib>=3.7
+pyyaml>=6.0
+
+# model scoring and retrieval (GPU)
+torch>=2.1
+transformers>=4.50     # Gemma 3 and Phi-4-mini need a recent release
+accelerate>=0.30
+bitsandbytes>=0.43
+sentencepiece
+protobuf
+sentence-transformers>=2.7
+faiss-cpu>=1.7
+nbformat>=5.9

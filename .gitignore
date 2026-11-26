@@ -39,6 +39,7 @@ ipython_config.py
 
 # Datasets — the chest X-ray data is downloaded, never committed
 data/
+!llm-evaluation/data/
 datasets/
 chest_xray/
 *.zip

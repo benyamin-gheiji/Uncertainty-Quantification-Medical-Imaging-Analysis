@@ -37,6 +37,16 @@ and PyTorch**, and have previously worked with **medical imaging data**. No prio
 to UQ methods is assumed — everything in that direction
 is built up from the beginning.
 
+It is also written for **practitioners who will use uncertainty-aware models** — radiologists
+and other clinicians who need to know what an uncertainty estimate means, when to trust it,
+and how it should enter a clinical decision. Two pathways through the same material:
+
+- **Practitioner pathway** — read the concept sessions (1–5, 7, 9, 11, 13, 15, 19) and the
+  conceptual sections of Sessions 16–18 on the website; no code needs to be run. Session 19
+  covers how clinicians and AI decide together: automation bias, calibrated trust, deferral,
+  and communicating uncertainty.
+- **Researcher pathway** — everything, including the paired implementation notebooks.
+
 ## 🚀 Three ways to follow along
 
 1. **Read it on the web** — the [course website](https://benyamin-gheiji.github.io/Uncertainty-Quantification-Medical-Imaging-Analysis/)
@@ -94,8 +104,8 @@ sessions combine the concept and its implementation in a single notebook.
 
 ### 🧭 Part 4 — Future Directions · Session 19
 
-How to choose a method for a real clinical problem, what is still unsolved, and where the
-field is going.
+How to choose a method for a real clinical problem, how clinicians and AI systems decide
+together, what is still unsolved, and where the field is going.
 
 | # | Session | Type | Kaggle |
 |---|---|---|---|

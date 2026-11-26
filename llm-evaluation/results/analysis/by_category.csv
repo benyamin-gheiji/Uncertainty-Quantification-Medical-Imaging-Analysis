@@ -1,0 +1,5 @@
+category,no_context,tutorial,mean_diff,n_models_improved
+applied,0.758,0.75,-0.008000000000000007,7
+conceptual,0.688,0.754,0.06600000000000002,13
+counterintuitive,0.6839999999999999,0.72,0.035999999999999976,11
+recall,0.588,0.742,0.154,17
